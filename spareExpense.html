@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffcf8;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+#AddExpense {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 10px 20px 20px -10px rgba(224, 204, 160, 0.5); 
+    max-width: 500px;
+    margin: 0 auto;
+    margin-top: 10vh;
+}
+
+#AddExpense h4 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+#expenseForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#expenseForm label {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+#expenseForm input,
+#expenseForm select {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+#expenseForm input[type="text"],
+#expenseForm input[type="number"] {
+    font-size: 16px;
+    color: #333;
+}
+
+#expenseForm select {
+    cursor: pointer;
+}
+
+#expenseForm input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+#expenseForm input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+#groupName {
+    background-color: #ddd;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    text-align: center;
+    display: inline-block;
+    border-radius: 4px;
+    margin-left: 10px;
+}
+
+
+    </style>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div id="AddExpense">
+        <h4>Add Expense</h4>
+        <form id="expenseForm">
+            <label>With You and <button id="groupName"></button></label>            
+            <input type="text" placeholder="Expense Description" id="expenseDescription">
+            <input type="number" placeholder="Cost" id="cost">
+            <select id="select">            
+            </select>
+            <input type="submit" value="Add Expense" id="addExpense">
+        </form>
+    </div>
+</body> 
+<script>
+    fetch('NavBar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar').innerHTML = data;  
+                            
+            var user = localStorage.getItem("user");
+            if (user) {
+                var UserDetails=JSON.parse(localStorage.getItem("UserDetails"));
+                var currentUser=UserDetails.find(u=>u.Email===user)
+                if (currentUser && currentUser.Email) {
+                    document.getElementById("username").innerHTML = `${currentUser.UserName}`;
+                }
+
+                //DisplayOption
+                displayOption()
+                function displayOption(){
+                    var groupName=localStorage.getItem("groupName");
+                    var Group=JSON.parse(localStorage.getItem(groupName));
+                    var select=document.getElementById("select")
+                    Group.groupPeople.forEach(element => {
+                        const optionElement = document.createElement('option');
+                        optionElement.value = element;
+                        optionElement.textContent = element;
+                        select.appendChild(optionElement);                            
+                    });
+                }
+
+                //DisplayGroup
+                displayGroup()
+                function displayGroup(){
+                    var groupName = localStorage.getItem('groupName')
+                    var Group = JSON.parse(localStorage.getItem(groupName)) || {};
+                    document.getElementById('groupName').innerText=`${groupName}`
+                }
+
+                //AddExpense
+                var expenseForm=document.getElementById('expenseForm')
+                expenseForm.addEventListener('submit',(e)=>{
+                e.preventDefault()
+                var expenseDescription=document.getElementById('expenseDescription').value;
+                var select=document.getElementById("select");
+                var paidFriend=select.value
+                var Cost=document.getElementById('cost').value;    
+                var Expenses=JSON.parse(localStorage.getItem("Expenses")||[])             
+                var eachExpense={
+                    expenseDescription:expenseDescription,
+                    Cost:Cost,
+                    paidFriend:paidFriend
+                }
+                Expenses.push(eachExpense)
+                localStorage.setItem("Expenses", JSON.stringify(Expenses));
+                alert("Item Added successfully")
+                })
+                
+
+            }
+        })           
+</script>
+</html>

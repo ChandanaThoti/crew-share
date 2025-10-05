@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+       
+       body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.HomeScreen {
+    display: flex; /* Ensure it's in a row */
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 9vh;  
+    margin-top: 10%;
+    }
+
+.verticalNavbar {
+    align-content: center;
+    background-color: rgb(251, 245, 233);   
+    display: flex;
+    flex-direction: column;   
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;   
+    padding: 30px; 
+    min-height: 50vh;
+    width: 15%;
+    border-radius: 10px;
+}
+
+.verticalNavbar p {
+    font-weight: bold;
+    color: rgb(29, 28, 28);
+}
+
+.verticalNavbar li {
+    list-style-type: none;    
+    color: rgb(30, 29, 28);
+    font-weight: bolder;
+    margin-top: 10px;
+}
+
+.mainPage {
+    align-content: center;
+    background-color: rgb(233, 220, 204);   
+    display: flex;
+    flex-direction: column;   
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;   
+    padding: 30px; 
+    min-height: 50vh;
+    width: 25%;
+    border-radius: 10px;
+}
+
+.top_headings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#maingroupName {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#maingroupName img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#peopleCount {
+    font-size: 16px;
+    color: #444;
+}
+
+button {
+    background-color: #969dfb;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #3498db;
+}
+
+#expense {
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;    
+    max-width: fit-content;
+}
+#groupName{
+    padding: 5px 0;
+    /* background-color: #e4d7cb; */
+    border-radius: 10px;
+    color: #222121;
+    padding: 5px;
+}
+#expenseCard {
+    background-color: #f5f5f5;
+    padding-inline: 3vw;
+    padding-block: 2vh;
+    border-radius: 8px;
+    box-shadow: 4px  6px 6px 4px rgba(0, 0, 0, 0.1);
+    width: 100%; /* Ensure the card fits */
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#groupBalance {
+     align-content: center;
+    background-color: rgb(248, 243, 235);   
+    display: flex;
+    flex-direction: column;   
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;   
+    padding: 30px; 
+    min-height: 50vh;
+    width: 18%;
+    border-radius: 10px;
+}
+
+#groupBalance h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+#groupBalance ul {
+    list-style-type: none;
+    padding-left: 0;
+    width: 100%;
+}
+
+#groupBalance li {
+    font-size: 16px;
+    color: #444;
+    padding: 10px;
+    background-color: #e7f4f9;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.Summary {
+    font-size: 16px;
+    color: #090909;
+    padding: 5px 0;
+    background-color: #e4d7cb;
+    padding-inline: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#addFriendsPopUp, #createGroup {
+    display: none;
+    position: fixed;
+    width: 20%;
+    height: 30%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+    z-index: 1000;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#addFriendsPopUp input, #createGroup input, #createGroup textarea {
+    max-width: 70%;
+    align-self: center;
+    padding: 5px;
+    font-size: 16px;
+    border: 2px solid #b3e1f0;
+    background-color: rgb(220, 227, 232);
+    border-radius: 8px;
+    outline: none;
+    margin: 10px;
+}
+
+#addFriendsPopUp input:focus, #createGroup input:focus, #createGroup textarea:focus {
+    background-color: rgb(205, 222, 228);
+}
+
+#addFriendsPopUp .userBox, #addFriendsPopUp .emailBox, #GroupForm,#addFriendForm {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+#addFriendsPopUp img, #createGroup img {
+    height: 20px;
+    width: 20px;
+    opacity: 1;
+    margin-top: 6px;
+}
+
+.closePopup {
+    float: right;
+    height: 15px;
+    width: 15px;
+    cursor: pointer;
+}
+
+#addFriendsPopUp img, #createGroup img {
+    margin-right: 10px;
+}
+
+#friends {
+    list-style-type: none;
+    padding-left: 0;
+    
+}
+
+#friends p {
+    padding: 5px 0;
+    background-color: #e4d7cb;
+    border-radius: 10px;
+    color: #222121;
+    padding: 5px;
+}
+
+#groupBalance p {
+    font-size: 16px;
+    color: #555;
+}
+
+#expenseCard li {
+    margin: 0;
+    font-size: 14px;
+    line-height: 3vh;
+    font-family: monospace;
+    font-weight: 700;
+}
+
+#emptygroupDesc {
+    padding: 50px;
+    background-color: rgb(216, 244, 249);
+    width: 20vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#emptyexpensepDesc {
+    padding: 20px;
+    background-color: rgb(216, 246, 253);
+    
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+@media screen and (max-width: 900px) {
+    button {
+        font-size: 10px;
+        padding: 5px;
+    }
+    .HomeScreen{
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20%;
+    }
+    .mainPage{
+        justify-content: center;
+        align-items: center;
+        width: 80%;
+
+    }
+    .verticalNavbar{
+        width: 60%;
+    }
+    #groupBalance{
+        width: 60%;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div class="HomeScreen">
+    <!-- Vertical Navbar-->
+        <div class="verticalNavbar">
+            <h3 style="text-align: center;">DashBoard</h3>
+            <div class="dashboard">             
+                <li>Add Friends <button id="addFriendsbutton">+</button>
+                <span id="friends">                                
+                </span>
+                </li>            
+                <li>Create Group <button id="addCreateGroupbutton">+</button></li>
+                <li id="groupName"></li>
+            </div>
+        </div>
+
+    
+    
+    <!-- Main Page-->
+    <div class="mainPage">
+        <div class="top_headings">             
+            <span id="maingroupName">          
+             <img src="group_8847882.png" alt="GroupLogo">            
+            </span>             
+            <p id="peopleCount">No Groups Yet</p>
+            <button onclick="window.location='AddExpense.html'">Add Expense</button>            
+        </div>
+        <p id="emptygroupDesc">Add Expense and Share Expenses to make Easier</p>
+        <div id="expense"></div>
+    </div>
+
+    <!-- Group Balance Page-->
+    <div id="groupBalance">
+        <h3> Group Balance</h3>
+        <p id="emptyexpensepDesc">Add an Expense and Share Among yourselves to make Easier</p>
+    </div>
+</div>
+    <!-- PopUps-->
+    <!-- AddFriendsPopup-->
+    <div id="addFriendsPopUp">
+        <span class="friendheader">
+            <img src="profile.png" alt="profile" class="profile">
+            <span class="popupheading">Add Friend</span>
+            <img src="delete.png" alt="close" class="closePopup" onclick="closeFriendPop()" id="closeFriend">
+        </span>       
+        
+        <form id="addFriendForm">            
+            <input type="text" id="userName" placeholder="User Name" pattern="[a-zA-Z0-9]{3,}$"  required>
+            <input type="email" id="email" placeholder="Email" required pattern="[a-zA-Z0-9]+@[a-z]+[\.][a-z]{2,}"> 
+            <input type="submit" value="Add" id="submit">
+        </form>
+    </div>
+
+    <!-- Create Group PopUp-->
+    <div id="createGroup">
+        <span class="friendheader">
+            <img src="group_8847882.png" alt="profile" class="profile">
+            <span class="popupheading">Create Group</span>
+            <img src="delete.png" alt="close" class="closePopup" onclick="closeGroupPop()" id="closeGroup">
+        </span>
+        
+        <form id="GroupForm">
+            <input type="text" placeholder="Group Name" id="nameOfGroup" required>
+            <textarea id="groupDescription" placeholder="Description"></textarea>
+            <input type="submit" placeholder="Create" id="create">
+        </form>
+    </div>
+
+<script>
+        
+
+   // Fetch Navbar from Navbar.html
+fetch('NavBar.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        var user = localStorage.getItem("user");
+        document.getElementById("logOut").addEventListener("click", () => {
+            localStorage.removeItem("user");
+            window.location = "Login.html";
+        });
+
+        if (user) {
+            var UserDetails = JSON.parse(localStorage.getItem("UserDetails"));
+            var currentUser = UserDetails.find(u => u.Email === user);
+
+            if (currentUser && currentUser.Email) {
+                document.getElementById("username").innerHTML = `${currentUser.UserName}`;
+            }
+
+            // Logout function
+
+            // Add friend form
+            let addFriendForm = document.getElementById("addFriendForm");
+            addFriendForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (addFriendForm.checkValidity()) {
+                    var friendsList = JSON.parse(localStorage.getItem(currentUser.Email)) || [];
+
+                    // Ensure friendsList is an array
+                    if (!Array.isArray(friendsList)) {
+                        friendsList = [];
+                    }
+
+                    var friendName = document.getElementById("userName").value;
+                    var friendEmail = document.getElementById("email").value;
+                    const eachFriend = {
+                        friendName: friendName,
+                        friendEmail: friendEmail,
+                    };
+                    friendsList.push(eachFriend);
+                    localStorage.setItem(currentUser.Email, JSON.stringify(friendsList));
+                    alert("Friend Added Successfully...");
+                    window.location = "Home.html";
+                    addFriendForm.reset();
+                } else {
+                    alert("Please fix the errors in the form.");
+                }
+            });
+
+            // Create group
+            let GroupForm = document.getElementById("GroupForm");
+            GroupForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (GroupForm.checkValidity()) {
+                    var user = localStorage.getItem("user");
+                    var friendsList = JSON.parse(localStorage.getItem(currentUser.Email)) || [];
+
+                    // Ensure friendsList is an array
+                    if (!Array.isArray(friendsList)) {
+                        friendsList = [];
+                    }
+
+                    var groupName = document.getElementById("nameOfGroup").value;
+                    var groupDescription = document.getElementById("groupDescription").value;
+                    var groupPeople = [];
+                    groupPeople.push(currentUser.UserName);
+                    friendsList.forEach(friend => {
+                        groupPeople.push(friend.friendName);
+                    });
+                    var Group = {
+                        currentUser: user,
+                        groupName: groupName,
+                        groupDescription: groupDescription,
+                        groupPeople: groupPeople
+                    };
+
+                    let oldName = localStorage.getItem('groupName');
+                    // localStorage.removeItem(oldName);
+                    localStorage.setItem(oldName, JSON.stringify(Group));
+                    localStorage.setItem('groupName', groupName);
+                    alert("Group created Successfully...");
+                    window.location = "Home.html";
+                    GroupForm.reset();
+                } else {
+                    alert("Please fix the errors in the form.");
+                }
+            });
+        }
+    });
+
+// PopUp buttons
+var friendsPopUpButton = document.getElementById("addFriendsbutton");
+friendsPopUpButton.addEventListener("click", () => {
+    document.getElementById("addFriendsPopUp").style.display = "block";
+});
+
+var groupPopUpButton = document.getElementById("addCreateGroupbutton");
+groupPopUpButton.addEventListener("click", () => {
+    document.getElementById("createGroup").style.display = "block";
+});
+
+function closeFriendPop() {
+    document.getElementById("addFriendsPopUp").style.display = "none";
+}
+
+function closeGroupPop() {
+    document.getElementById("createGroup").style.display = "none";
+}
+
+// Display Friend
+Displayfriend();
+function Displayfriend() {
+    var user = localStorage.getItem("user");
+    var friendsList = JSON.parse(localStorage.getItem(user)) || [];
+
+    // Ensure friendsList is an array
+    if (!Array.isArray(friendsList)) {
+        friendsList = [];
+    }
+
+    friendsList.forEach(friend => {
+        var person = `<p>${friend.friendName}</p>`;
+        var friends = document.getElementById('friends');
+        friends.innerHTML += person;
+    });
+}
+
+var groupName = localStorage.getItem('groupName');
+var Group = JSON.parse(localStorage.getItem(groupName)) || {};
+var user = localStorage.getItem("user");
+
+if (user === Group.currentUser) {
+    // Display Group
+    function displayGroup() {
+        var groupName = localStorage.getItem('groupName');
+        var Group = JSON.parse(localStorage.getItem(groupName)) || {};
+        var peopleCount = Group.groupPeople.length;
+        document.getElementById("peopleCount").innerText = `${peopleCount} People`;
+        document.getElementById('groupName').innerText = `${groupName}`;
+        document.getElementById('maingroupName').innerHTML = ` <img src="group_8847882.png" alt="GroupLogo"> ${groupName}`;
+    }
+    displayGroup();
+    DisplaySummary();
+    displayExpenses();
+
+    // Display Expenses
+    function displayExpenses() {
+        var groupName = localStorage.getItem('groupName');
+        var Group = JSON.parse(localStorage.getItem(groupName)) || {};
+        var peopleCount = Group.groupPeople.length;
+        var Expenses = JSON.parse(localStorage.getItem("Expenses") || "[]");
+        var expenseDetails = document.getElementById("expense");
+        expenseDetails.innerHTML = `<h2 style='margin-left:6vw'>Expenses Details</h2>`;
+
+        Expenses.forEach(item => {
+            let eachVow = (item.Cost / peopleCount).toFixed(2);
+            let expenseCard = `
+                <ul id="expenseCard">
+                    <li>Item Description: ${item.expenseDescription}</li>                        
+                    <li>Paid By: ${item.paidFriend}</li>
+                    <li>Amount Paid: ₹${item.Cost}</li>                    
+                    <li>Each Friend Owes: ₹${eachVow}</li>
+                </ul>
+            `;
+            if (item.groupName === groupName) {
+                expenseDetails.innerHTML += expenseCard;
+            }
+        });
+        document.getElementById('emptygroupDesc').style.display = 'none';
+    }
+
+    // Display Summary
+    DisplaySummary();
+    function DisplaySummary() {
+        var Expenses = JSON.parse(localStorage.getItem("Expenses") || "[]");
+        let summaryText = document.getElementById("groupBalance");
+        var groupName = localStorage.getItem('groupName');
+        var Group = JSON.parse(localStorage.getItem(groupName)) || {};
+        let summary = {};
+
+        Expenses.forEach(expense => {
+            if (expense.groupName === groupName) {
+                if (summary[expense.paidFriend]) {
+                    summary[expense.paidFriend] += parseInt(expense.Cost);
+                } else {
+                    summary[expense.paidFriend] = parseInt(expense.Cost);
+                }
+            }
+        });
+
+        // Generate summary text
+        let summaryContent = "<h3 id='summary'>Summary</h3>";
+        for (let user in summary) {
+            summaryContent += `<p class='Summary'>${user} paid ₹${summary[user]}</p>`;
+        }
+        summaryText.innerHTML = summaryContent;
+    }
+}
+        
+
+
+
+</script>
+</body>
+</html>
